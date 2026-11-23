@@ -48,17 +48,22 @@ def real_trend(annual: pd.DataFrame, monthly: pd.DataFrame, path: Path) -> None:
         ax.grid(axis="y", color=GRID, linewidth=0.8)
         ax.set_axisbelow(True)
         ax.axhline(1.0, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
-    offsets = {"NSL": -0.22, "EWL": 0.12, "NEL": -0.22, "CCL": 0.22, "DTL": 0.0}
+    ends = {line: float(annual[annual["line"] == line]["mkbf_train_km"].iat[-1]) / 1e6
+            for line in [*LINE_COLOUR, "MRT"]}
+    label_y, last = {}, -1.0
+    for line in sorted(ends, key=ends.get):                # spread the end labels so that none overlaps
+        label_y[line] = last = max(ends[line], last + 0.36)
     for line, colour in LINE_COLOUR.items():
         s = annual[annual["line"] == line]
         a.plot(s["year"], s["mkbf_train_km"] / 1e6, color=colour, linewidth=2, marker="o", markersize=4)
-        a.text(2025.12, s["mkbf_train_km"].iat[-1] / 1e6 + offsets[line], line, color=INK, fontsize=9, va="center")
+        a.plot([2025.08, 2025.2], [label_y[line]] * 2, color=colour, linewidth=3, solid_capstyle="butt")
+        a.text(2025.25, label_y[line], line, color=INK, fontsize=9, va="center")
     net = annual[annual["line"] == "MRT"]
     a.plot(net["year"], net["mkbf_train_km"] / 1e6, color=INK, linewidth=2.4, marker="o", markersize=4)
-    a.text(2025.12, net["mkbf_train_km"].iat[-1] / 1e6 + 0.42, "MRT network", color=INK, fontsize=9, va="center",
-           fontweight="bold")
-    a.text(2020.0, 1.12, "target: 1 million train-km", color=MUTED, fontsize=8)
-    a.set_xlim(2019.8, 2026.3)
+    a.plot([2025.08, 2025.2], [label_y["MRT"]] * 2, color=INK, linewidth=3, solid_capstyle="butt")
+    a.text(2025.25, label_y["MRT"], "MRT network", color=INK, fontsize=9, va="center", fontweight="bold")
+    a.text(2019.9, 0.55, "target: 1 million train-km", color=MUTED, fontsize=8)
+    a.set_xlim(2019.8, 2026.6)
     a.set_ylim(0, 9)
     a.set_title("By calendar year and line, 2020 to 2025", loc="left", fontsize=10, color=INK)
     a.set_ylabel("million train-km between delays over 5 min", fontsize=9, color=MUTED)
@@ -66,8 +71,10 @@ def real_trend(annual: pd.DataFrame, monthly: pd.DataFrame, path: Path) -> None:
     b.plot(x, monthly["mkbf_12mma_train_km"] / 1e6, color=INK, linewidth=2.4, marker="o", markersize=4)
     b.set_xticks(list(x)[::2], [m[2:] for m in monthly["month"]][::2])
     last = monthly.iloc[-1]
-    b.annotate(f"{last['mkbf_12mma_train_km'] / 1e6:.2f}m\n(Oct 2026, provisional)", (len(monthly) - 1,
-               last["mkbf_12mma_train_km"] / 1e6), xytext=(-74, -34), textcoords="offset points", fontsize=8, color=INK)
+    b.text(len(monthly) - 0.7, last["mkbf_12mma_train_km"] / 1e6 - 1.0,
+           f"{last['mkbf_12mma_train_km'] / 1e6:.2f} million (Oct 2026, provisional)", fontsize=8, color=INK,
+           ha="right")
+    b.text(0, 1.06, "target", color=MUTED, fontsize=8)
     b.set_ylim(0, 4)
     b.set_title("MRT network, 12-month moving average", loc="left", fontsize=10, color=INK)
     fig.suptitle("Published MRT reliability (REAL figures, Land Transport Authority reports S01 and S02)",
@@ -119,6 +126,6 @@ def payment_bridge(effects: pd.DataFrame, submitted: float, recomputed: float, t
     ax.axvline(0, color=AXIS, linewidth=1)
     ax.set_xlabel("change in the ILLUSTRATIVE payment, S$ thousand", fontsize=9, color=MUTED)
     ax.legend(frameon=False, fontsize=8.5, loc="lower left")
-    ax.set_title(f"SYNTHETIC claim: S${submitted / 1e6:.2f}m submitted, S${recomputed / 1e6:.2f}m recomputed",
+    ax.set_title(f"SYNTHETIC claim: S\\${submitted / 1e6:.2f}m submitted, S\\${recomputed / 1e6:.2f}m recomputed",
                  loc="left", fontsize=10.5, color=INK, fontweight="bold")
     _save(fig, path)

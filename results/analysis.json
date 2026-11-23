@@ -2,12 +2,12 @@
   "pareto": [
     {
       "cause": "EXT",
-      "incidents": 55,
-      "delay_minutes": 156.4,
+      "incidents": 52,
+      "delay_minutes": 147.683333,
       "over_5min": 1,
-      "share_of_minutes": 0.324347,
-      "cumulative_share": 0.324347,
-      "share_of_incidents": 0.350318
+      "share_of_minutes": 0.30627,
+      "cumulative_share": 0.30627,
+      "share_of_incidents": 0.33121
     },
     {
       "cause": "SIG",
@@ -15,7 +15,7 @@
       "delay_minutes": 134.816667,
       "over_5min": 2,
       "share_of_minutes": 0.279587,
-      "cumulative_share": 0.603933,
+      "cumulative_share": 0.585856,
       "share_of_incidents": 0.216561
     },
     {
@@ -24,7 +24,7 @@
       "delay_minutes": 92.466667,
       "over_5min": 0,
       "share_of_minutes": 0.19176,
-      "cumulative_share": 0.795693,
+      "cumulative_share": 0.777616,
       "share_of_incidents": 0.216561
     },
     {
@@ -33,7 +33,7 @@
       "delay_minutes": 36.95,
       "over_5min": 1,
       "share_of_minutes": 0.076628,
-      "cumulative_share": 0.872321,
+      "cumulative_share": 0.854244,
       "share_of_incidents": 0.070064
     },
     {
@@ -42,7 +42,7 @@
       "delay_minutes": 30.85,
       "over_5min": 0,
       "share_of_minutes": 0.063978,
-      "cumulative_share": 0.936299,
+      "cumulative_share": 0.918222,
       "share_of_incidents": 0.082803
     },
     {
@@ -51,8 +51,17 @@
       "delay_minutes": 24.533333,
       "over_5min": 1,
       "share_of_minutes": 0.050878,
-      "cumulative_share": 0.987177,
+      "cumulative_share": 0.9691,
       "share_of_incidents": 0.050955
+    },
+    {
+      "cause": "UNKNOWN",
+      "incidents": 3,
+      "delay_minutes": 8.716667,
+      "over_5min": 0,
+      "share_of_minutes": 0.018077,
+      "cumulative_share": 0.987177,
+      "share_of_incidents": 0.019108
     },
     {
       "cause": "WRK",

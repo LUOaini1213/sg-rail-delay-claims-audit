@@ -86,10 +86,11 @@ def plan(strata: pd.Series, rules: dict = P.SAMPLING) -> pd.DataFrame:
 
 
 def miss_table(population: int, sample: int, rates=(0.02, 0.05, 0.10, 0.20)) -> list[dict]:
-    """Chance of a clean sample when the population really holds round(rate x population) deviations (at least 1)."""
+    """Chance of a clean sample when the population really holds ceil(rate x population) deviations (at least 1),
+    the same rounding as the sample-size rule."""
     out = []
     for r in rates:
-        k = min(population, max(1, round(r * population)))
+        k = min(population, max(1, math.ceil(r * population - 1e-9)))
         out.append({"true_rate": r, "deviations": k, "prob_miss": prob_zero(population, k, sample)})
     return out
 

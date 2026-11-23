@@ -37,7 +37,9 @@ def score(case: Case, lines: pd.DataFrame, km: pd.DataFrame, op_to_truth: dict[s
         rows.append({"planted_id": p.planted_id, "error_type": p.error_type, "detected": bool(flags & expected),
                      "flagged_for_other_reason": bool(flags and not flags & expected), "flags": ";".join(sorted(flags)),
                      "true_effect_minutes": p.d_minutes, "true_effect_count": p.d_count, "true_effect_km": p.d_km})
-    marks = pd.DataFrame(rows)
+    marks = pd.DataFrame(rows, columns=["planted_id", "error_type", "detected", "flagged_for_other_reason", "flags",
+                                        "true_effect_minutes", "true_effect_count", "true_effect_km"])
+    marks = marks.astype({"detected": bool, "flagged_for_other_reason": bool})
 
     # flags raised on lines that carry no planted error
     truth = case.truth.set_index("truth_id")
@@ -70,7 +72,7 @@ def score(case: Case, lines: pd.DataFrame, km: pd.DataFrame, op_to_truth: dict[s
             "summary": {"planted": int(len(marks)), "detected": int(marks["detected"].sum()),
                         "flagged_for_other_reason": int(marks["flagged_for_other_reason"].sum()),
                         "missed": int((~marks["detected"] & ~marks["flagged_for_other_reason"]).sum()),
-                        "detection_rate": float(marks["detected"].mean()),
+                        "detection_rate": float(marks["detected"].mean()) if len(marks) else None,
                         "lines_flagged": flagged_total, "false_alarms": int(len(alarms)),
                         "false_alarms_adjustment_agrees_with_truth": int(alarms["adjustment_agrees_with_truth"].sum()),
                         "precision": float(1 - len(alarms) / flagged_total) if flagged_total else None}}

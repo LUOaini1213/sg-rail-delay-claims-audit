@@ -42,6 +42,17 @@ def clean(x):
     return x
 
 
+def same(a, b, rel: float = 1e-9) -> bool:
+    """Equal up to floating-point noise, so that the check also passes on another platform."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k], rel) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(same(x, y, rel) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool) and not isinstance(b, bool):
+        return math.isclose(a, b, rel_tol=rel, abs_tol=1e-6)
+    return a == b
+
+
 def calibration(run: dict) -> dict:
     annual = pd.read_csv(ROOT / "data" / "real" / "mkbf_annual.csv")
     net = pd.read_csv(ROOT / "data" / "real" / "network_annual.csv")
@@ -272,7 +283,7 @@ def main() -> int:
         for name, value in out.items():
             want = json.loads((RES / f"{name}.json").read_text(encoding="utf-8"))
             got = json.loads(json.dumps(clean(value)))
-            if want != got:
+            if not same(want, got):
                 bad.append(name)
         print("results differ: " + ", ".join(bad) if bad else "committed results reproduce")
         return 1 if bad else 0

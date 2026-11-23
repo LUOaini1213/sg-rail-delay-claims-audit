@@ -1,0 +1,80 @@
+{
+  "first": {
+    "total": 68,
+    "killed": 61,
+    "survivors": [
+      {
+        "index": 1,
+        "file": "raildelay/validator.py",
+        "original": "prev_same = np.r_[False, (group[1:] == group[:-1]) & flagged[:-1]]",
+        "mutant": "prev_same = np.r_[False, flagged[:-1]]"
+      },
+      {
+        "index": 2,
+        "file": "raildelay/validator.py",
+        "original": "while e + 1 < len(running) and flagged[e + 1] and group[e + 1] == group[s]:",
+        "mutant": "while e + 1 < len(running) and flagged[e + 1]:"
+      },
+      {
+        "index": 4,
+        "file": "raildelay/validator.py",
+        "original": "\"duration_s\": int(np.nanmax(late_run[s:e + 1]))",
+        "mutant": "\"duration_s\": int(np.nanmax(late_run[s]))"
+      },
+      {
+        "index": 7,
+        "file": "raildelay/validator.py",
+        "original": "seq = np.lexsort((a[\"trip_id\"], a[\"sched_dep\"][:, 0], a[\"direction\"], a[\"service_date\"]))",
+        "mutant": "seq = np.lexsort((a[\"trip_id\"], a[\"direction\"], a[\"service_date\"]))"
+      },
+      {
+        "index": 8,
+        "file": "raildelay/validator.py",
+        "original": "done = (a[\"act_dep\"][:, :-1] >= 0) & (a[\"act_arr\"][:, 1:] >= 0)",
+        "mutant": "done = (a[\"act_dep\"][:, :-1] >= 0)"
+      },
+      {
+        "index": 42,
+        "file": "raildelay/reconcile.py",
+        "original": "\"effect_alone\": _pay(submitted, km, c, m) - p_sub,",
+        "mutant": "\"effect_alone\": _pay(submitted, km, 0, m) - p_sub,"
+      },
+      {
+        "index": 47,
+        "file": "raildelay/payment.py",
+        "original": "if value >= pay[\"mkbf_full\"]:",
+        "mutant": "if value > pay[\"mkbf_full\"]:"
+      }
+    ],
+    "equivalent": [
+      {
+        "index": 48,
+        "file": "raildelay/payment.py",
+        "original": "if value < pay[\"mkbf_floor\"]:",
+        "mutant": "if value <= pay[\"mkbf_floor\"]:",
+        "reason": "tier(floor) is 0 on both branches: (floor - floor) / (full - floor) = 0, so '<' and '<=' agree everywhere"
+      }
+    ]
+  },
+  "final": {
+    "total": 67,
+    "killed": 67,
+    "survivors": [],
+    "equivalent": [
+      {
+        "index": 47,
+        "file": "raildelay/payment.py",
+        "original": "if value >= pay[\"mkbf_full\"]:",
+        "mutant": "if value > pay[\"mkbf_full\"]:",
+        "reason": "tier(full) is 1 on both branches: (full - floor) / (full - floor) = 1, so '>=' and '>' agree everywhere"
+      },
+      {
+        "index": 48,
+        "file": "raildelay/payment.py",
+        "original": "if value < pay[\"mkbf_floor\"]:",
+        "mutant": "if value <= pay[\"mkbf_floor\"]:",
+        "reason": "tier(floor) is 0 on both branches: (floor - floor) / (full - floor) = 0, so '<' and '<=' agree everywhere"
+      }
+    ]
+  }
+}

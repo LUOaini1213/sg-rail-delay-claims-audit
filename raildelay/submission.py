@@ -146,7 +146,8 @@ def build_case(world: synth.World, seed: int = P.SEED + 1, plant: dict | None = 
                         "direction": "", "start_s": -1, "true_duration_s": 0, "reported_duration_s": 0,
                         "d_count": 0.0, "d_minutes": 0.0, "d_km": -float(dup["revenue_train_km"].iat[0])})
     daily = daily.reset_index(drop=True)
-    planted = pd.DataFrame(planted)
+    planted = pd.DataFrame(planted, columns=["error_type", "truth_id", "service_date", "direction", "start_s",
+                                             "true_duration_s", "reported_duration_s", "d_count", "d_minutes", "d_km"])
     planted.insert(0, "planted_id", [f"PE{i + 1:03d}" for i in range(len(planted))])
     planted = planted.merge(register[["truth_id", "op_ref"]], on="truth_id", how="left").fillna({"op_ref": ""})
 

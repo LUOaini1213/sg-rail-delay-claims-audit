@@ -1,0 +1,148 @@
+{
+  "summary": {
+    "planted": 33,
+    "detected": 27,
+    "flagged_for_other_reason": 0,
+    "missed": 6,
+    "detection_rate": 0.818182,
+    "lines_flagged": 57,
+    "false_alarms": 0,
+    "false_alarms_adjustment_agrees_with_truth": 0,
+    "precision": 1.0
+  },
+  "by_type": [
+    {
+      "error_type": "E1_cause_swapped",
+      "planted": 6,
+      "detected": 6,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E2a_excl_equipment_record",
+      "planted": 4,
+      "detected": 4,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E2b_excl_no_record",
+      "planted": 3,
+      "detected": 3,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E2c_excl_works_no_notice",
+      "planted": 2,
+      "detected": 2,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E2d_excl_source_wrong",
+      "planted": 3,
+      "detected": 0,
+      "flagged_for_other_reason": 0,
+      "missed": 3
+    },
+    {
+      "error_type": "E3_rounded_down",
+      "planted": 11,
+      "detected": 8,
+      "flagged_for_other_reason": 0,
+      "missed": 3
+    },
+    {
+      "error_type": "E4a_km_duplicate_day",
+      "planted": 1,
+      "detected": 1,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E4b_km_non_revenue",
+      "planted": 1,
+      "detected": 1,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E5_missing_day",
+      "planted": 1,
+      "detected": 1,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    },
+    {
+      "error_type": "E5_missing_day_incident",
+      "planted": 1,
+      "detected": 1,
+      "flagged_for_other_reason": 0,
+      "missed": 0
+    }
+  ],
+  "false_alarms": [],
+  "missed": [
+    {
+      "planted_id": "PE009",
+      "error_type": "E3_rounded_down",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 0.083333,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    },
+    {
+      "planted_id": "PE013",
+      "error_type": "E2d_excl_source_wrong",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 2.366667,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    },
+    {
+      "planted_id": "PE014",
+      "error_type": "E3_rounded_down",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 0.183333,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    },
+    {
+      "planted_id": "PE020",
+      "error_type": "E3_rounded_down",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 0.25,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    },
+    {
+      "planted_id": "PE026",
+      "error_type": "E2d_excl_source_wrong",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 2.833333,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    },
+    {
+      "planted_id": "PE029",
+      "error_type": "E2d_excl_source_wrong",
+      "detected": false,
+      "flagged_for_other_reason": false,
+      "flags": "",
+      "true_effect_minutes": 2.55,
+      "true_effect_count": 0.0,
+      "true_effect_km": 0.0
+    }
+  ]
+}

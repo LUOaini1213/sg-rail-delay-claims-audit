@@ -1,0 +1,185 @@
+{
+  "period": {
+    "start": "2025-11-01",
+    "days": 365
+  },
+  "log": {
+    "trips": 189810,
+    "station_rows": 2277720,
+    "fault_log_rows": 3154,
+    "sha256_of_times": "9842b24396d60b3e2adad2f4fa1a6b94aa9c869d332df60c555eb6eebbb6020a"
+  },
+  "register_rows": 156,
+  "incidents_detected_2min_or_more": 157,
+  "reconciliation_lines": 157,
+  "lines_with_a_finding": 24,
+  "km_days": 365,
+  "km_days_with_a_finding": 33,
+  "submitted": {
+    "train_km": 3771880.0,
+    "delays_over_5min": 1,
+    "delay_minutes": 288.583333,
+    "mkbf": 3771880.0,
+    "full_amount": 11315640.0,
+    "tier": 1.0,
+    "reliability_payment": 11315640.0,
+    "deduction": 577166.666667,
+    "payment": 10738473.333333
+  },
+  "recomputed": {
+    "train_km": 3766760.0,
+    "delays_over_5min": 4,
+    "delay_minutes": 328.333333,
+    "mkbf": 941690.0,
+    "full_amount": 11300280.0,
+    "tier": 0.88338,
+    "reliability_payment": 9982441.3464,
+    "deduction": 656666.666667,
+    "payment": 9325774.679733
+  },
+  "ground_truth": {
+    "train_km": 3766760.0,
+    "delays_over_5min": 4,
+    "delay_minutes": 336.966667,
+    "mkbf": 941690.0,
+    "full_amount": 11300280.0,
+    "tier": 0.88338,
+    "reliability_payment": 9982441.3464,
+    "deduction": 673933.333333,
+    "payment": 9308508.013067
+  },
+  "payment_difference": -1412698.6536,
+  "payment_difference_share": -0.131555,
+  "residual_vs_ground_truth": 17266.666667,
+  "effects_by_check": [
+    {
+      "check": "X2",
+      "lines": 3,
+      "d_km": 0.0,
+      "d_count": 0,
+      "d_minutes": 8.716667,
+      "effect_alone": -17433.333333,
+      "effect_leave_one_out": -17433.333333
+    },
+    {
+      "check": "D1",
+      "lines": 7,
+      "d_km": 0.0,
+      "d_count": 0,
+      "d_minutes": 3.383333,
+      "effect_alone": -6766.666667,
+      "effect_leave_one_out": -6766.666667
+    },
+    {
+      "check": "X3",
+      "lines": 2,
+      "d_km": 0.0,
+      "d_count": 0,
+      "d_minutes": 5.15,
+      "effect_alone": -10300.0,
+      "effect_leave_one_out": -10300.0
+    },
+    {
+      "check": "C1",
+      "lines": 6,
+      "d_km": 0.0,
+      "d_count": 0,
+      "d_minutes": 0.0,
+      "effect_alone": 0.0,
+      "effect_leave_one_out": 0.0
+    },
+    {
+      "check": "X1",
+      "lines": 4,
+      "d_km": 0.0,
+      "d_count": 1,
+      "d_minutes": 13.05,
+      "effect_alone": -26100.0,
+      "effect_leave_one_out": -1343938.6536
+    },
+    {
+      "check": "D2",
+      "lines": 1,
+      "d_km": 0.0,
+      "d_count": 1,
+      "d_minutes": 0.1,
+      "effect_alone": -200.0,
+      "effect_leave_one_out": -1318038.6536
+    },
+    {
+      "check": "R1",
+      "lines": 1,
+      "d_km": 0.0,
+      "d_count": 1,
+      "d_minutes": 9.35,
+      "effect_alone": -18700.0,
+      "effect_leave_one_out": -1336538.6536
+    },
+    {
+      "check": "K2",
+      "lines": 1,
+      "d_km": -11080.0,
+      "d_count": 0,
+      "d_minutes": 0.0,
+      "effect_alone": -33240.0,
+      "effect_leave_one_out": -92151.252
+    },
+    {
+      "check": "K3",
+      "lines": 31,
+      "d_km": -2480.0,
+      "d_count": 0,
+      "d_minutes": 0.0,
+      "effect_alone": -7440.0,
+      "effect_leave_one_out": -20593.92
+    },
+    {
+      "check": "K1",
+      "lines": 1,
+      "d_km": 8440.0,
+      "d_count": 0,
+      "d_minutes": 0.0,
+      "effect_alone": 25320.0,
+      "effect_leave_one_out": 69947.5128
+    }
+  ],
+  "sum_of_effects_alone": -94860.0,
+  "sum_of_effects_leave_one_out": -4075813.62,
+  "severity_counts": {
+    "Low": 13,
+    "Medium": 10,
+    "High": 4
+  },
+  "km_findings": [
+    {
+      "check": "K2",
+      "days": 1,
+      "d_km": -11080.0,
+      "effect_alone": -33240.0,
+      "effect_leave_one_out": -92151.252,
+      "severity": "Medium"
+    },
+    {
+      "check": "K3",
+      "days": 31,
+      "d_km": -2480.0,
+      "effect_alone": -7440.0,
+      "effect_leave_one_out": -20593.92,
+      "severity": "Medium"
+    },
+    {
+      "check": "K1",
+      "days": 1,
+      "d_km": 8440.0,
+      "effect_alone": 25320.0,
+      "effect_leave_one_out": 69947.5128,
+      "severity": "High"
+    }
+  ],
+  "indicators": {
+    "train_service_delivery": 0.999936,
+    "train_punctuality": 0.999315,
+    "revenue_train_km": 3766760.0,
+    "scheduled_train_km": 3767000.0
+  }
+}

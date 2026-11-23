@@ -1,0 +1,166 @@
+{
+  "plan": [
+    {
+      "stratum": "key",
+      "population": 32,
+      "confidence": null,
+      "tolerable_rate": null,
+      "tolerable_deviations": null,
+      "sample": 32
+    },
+    {
+      "stratum": "exclusion",
+      "population": 50,
+      "confidence": 0.95,
+      "tolerable_rate": 0.05,
+      "tolerable_deviations": 3.0,
+      "sample": 31
+    },
+    {
+      "stratum": "other",
+      "population": 74,
+      "confidence": 0.9,
+      "tolerable_rate": 0.1,
+      "tolerable_deviations": 8.0,
+      "sample": 18
+    }
+  ],
+  "register_rows": 156,
+  "sampled_total": 81,
+  "large_population_sizes": {
+    "95% confidence, 5% tolerable": 59,
+    "90% confidence, 10% tolerable": 22
+  },
+  "miss_tables": {
+    "exclusion": [
+      {
+        "true_rate": 0.02,
+        "deviations": 1,
+        "prob_miss": 0.38
+      },
+      {
+        "true_rate": 0.05,
+        "deviations": 2,
+        "prob_miss": 0.139592
+      },
+      {
+        "true_rate": 0.1,
+        "deviations": 5,
+        "prob_miss": 0.005488
+      },
+      {
+        "true_rate": 0.2,
+        "deviations": 10,
+        "prob_miss": 9e-06
+      }
+    ],
+    "other": [
+      {
+        "true_rate": 0.02,
+        "deviations": 1,
+        "prob_miss": 0.756757
+      },
+      {
+        "true_rate": 0.05,
+        "deviations": 4,
+        "prob_miss": 0.319209
+      },
+      {
+        "true_rate": 0.1,
+        "deviations": 7,
+        "prob_miss": 0.128873
+      },
+      {
+        "true_rate": 0.2,
+        "deviations": 15,
+        "prob_miss": 0.008911
+      }
+    ]
+  },
+  "hidden_errors": [
+    {
+      "stratum": "exclusion",
+      "hidden_in_stratum": 3,
+      "population": 50,
+      "sample": 31,
+      "prob_at_least_one_found": 0.950561,
+      "found_in_seeded_sample": 2
+    },
+    {
+      "stratum": "other",
+      "hidden_in_stratum": 0,
+      "population": 74,
+      "sample": 18,
+      "prob_at_least_one_found": null,
+      "found_in_seeded_sample": 0
+    },
+    {
+      "stratum": "key",
+      "hidden_in_stratum": 0,
+      "population": 32,
+      "sample": 32,
+      "prob_at_least_one_found": null,
+      "found_in_seeded_sample": 0
+    }
+  ],
+  "hidden_total": 3,
+  "hidden_found_in_seeded_sample": 2,
+  "upper_limit_if_clean": {
+    "exclusion": 0.092114
+  },
+  "sample_refs": {
+    "exclusion": [
+      "OP-0002",
+      "OP-0006",
+      "OP-0010",
+      "OP-0013",
+      "OP-0017",
+      "OP-0035",
+      "OP-0046",
+      "OP-0048",
+      "OP-0050",
+      "OP-0053",
+      "OP-0058",
+      "OP-0059",
+      "OP-0062",
+      "OP-0063",
+      "OP-0067",
+      "OP-0074",
+      "OP-0078",
+      "OP-0079",
+      "OP-0080",
+      "OP-0083",
+      "OP-0084",
+      "OP-0086",
+      "OP-0096",
+      "OP-0100",
+      "OP-0107",
+      "OP-0110",
+      "OP-0125",
+      "OP-0130",
+      "OP-0132",
+      "OP-0146",
+      "OP-0154"
+    ],
+    "other": [
+      "OP-0001",
+      "OP-0011",
+      "OP-0023",
+      "OP-0041",
+      "OP-0077",
+      "OP-0098",
+      "OP-0104",
+      "OP-0106",
+      "OP-0112",
+      "OP-0114",
+      "OP-0121",
+      "OP-0129",
+      "OP-0133",
+      "OP-0135",
+      "OP-0137",
+      "OP-0143",
+      "OP-0145",
+      "OP-0150"
+    ]
+  }
+}

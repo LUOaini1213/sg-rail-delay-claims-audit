@@ -1,0 +1,9 @@
+{
+  "incident_rows": 157,
+  "km_rows": 365,
+  "months": 12,
+  "file": "results/rail_claim_reconciliation.xlsx",
+  "payment_cells_compared": 8,
+  "largest_difference": 0.0,
+  "formula_cells_evaluated": 6774
+}

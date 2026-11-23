@@ -1,0 +1,267 @@
+{
+  "pareto": [
+    {
+      "cause": "EXT",
+      "incidents": 55,
+      "delay_minutes": 156.4,
+      "over_5min": 1,
+      "share_of_minutes": 0.324347,
+      "cumulative_share": 0.324347,
+      "share_of_incidents": 0.350318
+    },
+    {
+      "cause": "SIG",
+      "incidents": 34,
+      "delay_minutes": 134.816667,
+      "over_5min": 2,
+      "share_of_minutes": 0.279587,
+      "cumulative_share": 0.603933,
+      "share_of_incidents": 0.216561
+    },
+    {
+      "cause": "RST",
+      "incidents": 34,
+      "delay_minutes": 92.466667,
+      "over_5min": 0,
+      "share_of_minutes": 0.19176,
+      "cumulative_share": 0.795693,
+      "share_of_incidents": 0.216561
+    },
+    {
+      "cause": "TRK",
+      "incidents": 11,
+      "delay_minutes": 36.95,
+      "over_5min": 1,
+      "share_of_minutes": 0.076628,
+      "cumulative_share": 0.872321,
+      "share_of_incidents": 0.070064
+    },
+    {
+      "cause": "PSD",
+      "incidents": 13,
+      "delay_minutes": 30.85,
+      "over_5min": 0,
+      "share_of_minutes": 0.063978,
+      "cumulative_share": 0.936299,
+      "share_of_incidents": 0.082803
+    },
+    {
+      "cause": "PWR",
+      "incidents": 8,
+      "delay_minutes": 24.533333,
+      "over_5min": 1,
+      "share_of_minutes": 0.050878,
+      "cumulative_share": 0.987177,
+      "share_of_incidents": 0.050955
+    },
+    {
+      "cause": "WRK",
+      "incidents": 2,
+      "delay_minutes": 6.183333,
+      "over_5min": 0,
+      "share_of_minutes": 0.012823,
+      "cumulative_share": 1.0,
+      "share_of_incidents": 0.012739
+    }
+  ],
+  "time_of_day": [
+    {
+      "hour": 5,
+      "incidents": 2,
+      "scheduled_departures": 3650,
+      "per_1000_departures": 0.547945
+    },
+    {
+      "hour": 6,
+      "incidents": 8,
+      "scheduled_departures": 5840,
+      "per_1000_departures": 1.369863
+    },
+    {
+      "hour": 7,
+      "incidents": 10,
+      "scheduled_departures": 15000,
+      "per_1000_departures": 0.666667
+    },
+    {
+      "hour": 8,
+      "incidents": 15,
+      "scheduled_departures": 15000,
+      "per_1000_departures": 1.0
+    },
+    {
+      "hour": 9,
+      "incidents": 11,
+      "scheduled_departures": 11880,
+      "per_1000_departures": 0.925926
+    },
+    {
+      "hour": 10,
+      "incidents": 7,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.799087
+    },
+    {
+      "hour": 11,
+      "incidents": 5,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.570776
+    },
+    {
+      "hour": 12,
+      "incidents": 8,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.913242
+    },
+    {
+      "hour": 13,
+      "incidents": 7,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.799087
+    },
+    {
+      "hour": 14,
+      "incidents": 7,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.799087
+    },
+    {
+      "hour": 15,
+      "incidents": 6,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.684932
+    },
+    {
+      "hour": 16,
+      "incidents": 6,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.684932
+    },
+    {
+      "hour": 17,
+      "incidents": 10,
+      "scheduled_departures": 15000,
+      "per_1000_departures": 0.666667
+    },
+    {
+      "hour": 18,
+      "incidents": 18,
+      "scheduled_departures": 15000,
+      "per_1000_departures": 1.2
+    },
+    {
+      "hour": 19,
+      "incidents": 10,
+      "scheduled_departures": 15000,
+      "per_1000_departures": 0.666667
+    },
+    {
+      "hour": 20,
+      "incidents": 6,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.684932
+    },
+    {
+      "hour": 21,
+      "incidents": 8,
+      "scheduled_departures": 8760,
+      "per_1000_departures": 0.913242
+    },
+    {
+      "hour": 22,
+      "incidents": 8,
+      "scheduled_departures": 6570,
+      "per_1000_departures": 1.217656
+    },
+    {
+      "hour": 23,
+      "incidents": 5,
+      "scheduled_departures": 6570,
+      "per_1000_departures": 0.761035
+    }
+  ],
+  "repeat_faults": [
+    {
+      "asset": "PM-S07-1",
+      "incidents": 10,
+      "delay_minutes": 63.283333,
+      "max_in_window": 3,
+      "subsystem": "SIG"
+    },
+    {
+      "asset": "T011",
+      "incidents": 7,
+      "delay_minutes": 18.533333,
+      "max_in_window": 2,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "SS-3",
+      "incidents": 4,
+      "delay_minutes": 14.15,
+      "max_in_window": 1,
+      "subsystem": "PWR"
+    },
+    {
+      "asset": "T006",
+      "incidents": 4,
+      "delay_minutes": 12.266667,
+      "max_in_window": 2,
+      "subsystem": "SIG"
+    },
+    {
+      "asset": "T003",
+      "incidents": 4,
+      "delay_minutes": 11.533333,
+      "max_in_window": 2,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "T028",
+      "incidents": 3,
+      "delay_minutes": 9.866667,
+      "max_in_window": 2,
+      "subsystem": "SIG"
+    },
+    {
+      "asset": "T001",
+      "incidents": 3,
+      "delay_minutes": 9.466667,
+      "max_in_window": 1,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "T014",
+      "incidents": 3,
+      "delay_minutes": 8.883333,
+      "max_in_window": 2,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "T004",
+      "incidents": 3,
+      "delay_minutes": 8.7,
+      "max_in_window": 2,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "T026",
+      "incidents": 3,
+      "delay_minutes": 7.383333,
+      "max_in_window": 1,
+      "subsystem": "RST"
+    },
+    {
+      "asset": "PSD-S08-DN",
+      "incidents": 3,
+      "delay_minutes": 7.283333,
+      "max_in_window": 2,
+      "subsystem": "PSD"
+    }
+  ],
+  "incidents": 157,
+  "delay_minutes": 482.2,
+  "peak_rate_per_1000": 0.84,
+  "offpeak_rate_per_1000": 0.82929,
+  "repeat_asset_share_of_incidents": 0.299363
+}

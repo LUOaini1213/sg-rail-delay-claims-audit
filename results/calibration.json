@@ -1,0 +1,56 @@
+{
+  "real": {
+    "network_km_12m_to_oct_2026": 40791000,
+    "network_mkbf_12m_to_oct_2026": 3140000,
+    "implied_delays_over_5min_12m_to_oct_2026": 12.990764,
+    "implied_delays_over_5min_by_year": {
+      "2020": 27.018621,
+      "2021": 20.035678,
+      "2022": 18.993301,
+      "2023": 18.967788,
+      "2024": 20.022222,
+      "2025": 24.942236
+    },
+    "delays_over_5min_per_million_km_12m": 0.318471,
+    "delays_over_5min_per_million_km_2025": 0.621118,
+    "line_year_mkbf_min": 919000,
+    "line_year_mkbf_max": 8130000,
+    "delays_over_30min_12m": 2,
+    "delays_over_30min_per_million_km_12m": 0.04903,
+    "delays_over_30min_per_million_km_by_year": {
+      "2020": 0.153151,
+      "2021": 0.075243,
+      "2022": 0.17634,
+      "2023": 0.126733,
+      "2024": 0.176571,
+      "2025": 0.174316
+    },
+    "tsd_network_annual_range": [
+      0.9978,
+      0.9995
+    ],
+    "tp_network_annual_range": [
+      0.9935,
+      0.9965
+    ],
+    "downtown_line_km_2024_implied": 8130000,
+    "rri_per_train_km_2020": 4.415856
+  },
+  "synthetic": {
+    "train_km": 3766760.0,
+    "share_of_network_km": 0.092343,
+    "share_of_downtown_line_km": 0.463316,
+    "true_delays_over_5min_counted": 4,
+    "true_delays_over_5min_all": 5,
+    "true_mkbf": 941690.0,
+    "true_mkbf_vs_lowest_line_year": 1.02469,
+    "true_mkbf_inside_line_year_range": true,
+    "delays_over_5min_per_million_km": 1.327401,
+    "delays_over_30min": 1,
+    "delays_over_30min_per_million_km": 0.26548,
+    "train_service_delivery": 0.999936,
+    "train_punctuality": 0.999315,
+    "incidents_2min_or_more": 157,
+    "full_amount_per_train_km": 3.0
+  }
+}

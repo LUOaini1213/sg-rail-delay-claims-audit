@@ -1,0 +1,305 @@
+{
+  "facts": 49,
+  "verified": 42,
+  "unverified": 7,
+  "unverified_derived": 2,
+  "unverified_not_found": 5,
+  "sources_cited": 16,
+  "problems": [],
+  "rows": [
+    {
+      "id": "F01",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F02",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F03",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F04",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F05",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F06",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F07",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F08",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F09",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F10",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F11",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F12",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F13",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F14",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F15",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F16",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F17",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F18",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F19",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F20",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F21",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F22",
+      "kind": "DERIVED",
+      "status": "UNVERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F23",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F24",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F25",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F26",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F27",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F28",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F29",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F30",
+      "kind": "NOT_FOUND",
+      "status": "UNVERIFIED",
+      "quote_found": null
+    },
+    {
+      "id": "F31",
+      "kind": "NOT_FOUND",
+      "status": "UNVERIFIED",
+      "quote_found": null
+    },
+    {
+      "id": "F32",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F33",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F34",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F35",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F36",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F37",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F38",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F39",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F40",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F41",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F42",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F43",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F44",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F45",
+      "kind": "REAL",
+      "status": "VERIFIED",
+      "quote_found": true
+    },
+    {
+      "id": "F46",
+      "kind": "NOT_FOUND",
+      "status": "UNVERIFIED",
+      "quote_found": null
+    },
+    {
+      "id": "F47",
+      "kind": "NOT_FOUND",
+      "status": "UNVERIFIED",
+      "quote_found": null
+    },
+    {
+      "id": "F48",
+      "kind": "NOT_FOUND",
+      "status": "UNVERIFIED",
+      "quote_found": null
+    },
+    {
+      "id": "F49",
+      "kind": "DERIVED",
+      "status": "UNVERIFIED",
+      "quote_found": true
+    }
+  ]
+}

@@ -48,7 +48,8 @@ and the amount payable is S$9.33 million, which is S$1.41 million
 - Not visible in the data: errors in the source records themselves. In this exercise the 3 of them are
   worth S$15,500, because none was placed on a delay of more than five minutes; one that was would be worth
   about S$1.32 million. The audit sample of 81 register rows has a
-  95% chance of meeting at least one.
+  95% chance of meeting at least one of these 3, and it takes in every row of
+  4 minutes or more, so a wrong record on a longer delay would always be examined.
 
 ## Recommended control changes
 

@@ -64,6 +64,8 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   {{mil(tier_loss)}} here. The audit sample is designed for exactly these cases: examining {{s.sampled_total}} of
   {{s.register_rows}} register rows gives a {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one
   of the {{s.hidden_total}} hidden errors; the seeded sample met {{s.hidden_found_in_seeded_sample}}.
+  A register row of {{P.KEY_ITEM_S // 60}} minutes or more is never left to chance: the plan examines all of them, so that
+  costlier kind of wrong record would be in the sample.
 - **Checks.** {{t.collected}} tests; mutation testing killed {{m.first.killed}} of {{m.first.total}} hand-written
   mutants on the first run and {{m.final.killed}} of {{m.final.total}} after tests were added for
   {{len(m.first.survivors) - 1}} of the {{len(m.first.survivors)}} survivors; the other survivor and one more

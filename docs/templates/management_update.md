@@ -48,7 +48,8 @@ and the amount payable is {{mil(v.recomputed.payment)}}, which is {{mil(abs(v.pa
 - Not visible in the data: errors in the source records themselves. In this exercise the {{s.hidden_total}} of them are
   worth {{money(source_wrong_cost)}}, because none was placed on a delay of more than five minutes; one that was would be worth
   about {{mil(tier_loss)}}. The audit sample of {{s.sampled_total}} register rows has a
-  {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one.
+  {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one of these {{s.hidden_total}}, and it takes in every row of
+  {{P.KEY_ITEM_S // 60}} minutes or more, so a wrong record on a longer delay would always be examined.
 
 ## Recommended control changes
 

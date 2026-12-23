@@ -64,6 +64,8 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   S$1.32 million here. The audit sample is designed for exactly these cases: examining 81 of
   156 register rows gives a 95% chance of meeting at least one
   of the 3 hidden errors; the seeded sample met 2.
+  A register row of 4 minutes or more is never left to chance: the plan examines all of them, so that
+  costlier kind of wrong record would be in the sample.
 - **Checks.** 73 tests; mutation testing killed 61 of 68 hand-written
   mutants on the first run and 67 of 67 after tests were added for
   6 of the 7 survivors; the other survivor and one more

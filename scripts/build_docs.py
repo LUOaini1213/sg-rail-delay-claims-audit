@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from raildelay import params as P  # noqa: E402
+from raildelay import payment  # noqa: E402
 from raildelay.reconcile import FINDING_TEXT  # noqa: E402
 
 TEMPLATES = ROOT / "docs" / "templates"
@@ -119,9 +120,9 @@ def context() -> dict:
          ["MKBF, train-km (true value)", num(cs["true_mkbf"]),
           f"{num(cr['line_year_mkbf_min'])} to {num(cr['line_year_mkbf_max'])} across lines and years 2020 to 2025 (F17); network {num(cr['network_mkbf_12m_to_oct_2026'])} (F10)",
           f"Inside the range, {pct(cs['true_mkbf_vs_lowest_line_year'] - 1, 1)} above the lowest published line-year; {pct(cs['true_mkbf'] / cr['network_mkbf_12m_to_oct_2026'])} of the latest network figure"],
-         ["Delays over 5 minutes per million train-km", num(cs["delays_over_5min_per_million_km"], 2),
+         ["Delays over 5 minutes per million train-km", f"{num(cs['delays_over_5min_counted_per_million_km'], 2)} counted; {num(cs['delays_over_5min_per_million_km'], 2)} with the excluded one",
           f"{num(cr['delays_over_5min_per_million_km_12m'], 2)} (network, 12 months to October 2026) and {num(cr['delays_over_5min_per_million_km_2025'], 2)} (2025), both DERIVED (F22)",
-          "Two to four times the network rate: deliberately a weak line, so that the tier matters"],
+          f"Counted delays run at {num(cs['delays_over_5min_counted_per_million_km'] / cr['delays_over_5min_per_million_km_2025'], 1)} to {num(cs['delays_over_5min_counted_per_million_km'] / cr['delays_over_5min_per_million_km_12m'], 1)} times the network rate: deliberately a weak line, so that the tier matters"],
          ["Delays over 30 minutes per million train-km", num(cs["delays_over_30min_per_million_km"], 2),
           f"{num(cr['delays_over_30min_per_million_km_12m'], 2)} (12 months to October 2026); {num(min(cr['delays_over_30min_per_million_km_by_year'].values()), 2)} to {num(max(cr['delays_over_30min_per_million_km_by_year'].values()), 2)} by year 2020 to 2025 (F18)",
           "Higher than every published network-year: one such delay on a small line"],
@@ -183,10 +184,24 @@ def context() -> dict:
         for chk in filter(None, row["false_alarm_checks"].split(";")):
             checks[chk] = checks.get(chk, 0) + 1
     alarm_checks = ", ".join(f"{k} {n}" for k, n in sorted(checks.items(), key=lambda kv: (-kv[1], kv[0])))
+    # the discrepancies that each hide a counted delay, one row at a time (a check code can cover other rows too)
+    found = [{k: float(x[k]) for k in ("adj_count", "effect_alone", "effect_leave_one_out")}
+             for x in read_csv(ROOT / "results" / "findings.csv")]
+    hides = [x for x in found if x["adj_count"]]
+    hiding = {"alone_max": max(abs(x["effect_alone"]) for x in hides),
+              "last_min": min(abs(x["effect_leave_one_out"]) for x in hides),
+              "other_minutes": abs(sum(x["effect_alone"] for x in found if not x["adj_count"]))}
+    source_wrong_cost = P.PAY["deduction_per_delay_min"] * sum(
+        x["true_effect_minutes"] for x in d["missed"] if x["error_type"] == "E2d_excl_source_wrong")
+    # one counted delay fewer puts the recomputed claim back on the full tier
+    one_fewer = payment.payment(v["recomputed"]["train_km"], v["recomputed"]["delays_over_5min"] - 1,
+                                v["recomputed"]["delay_minutes"])
+    tier_loss = one_fewer["payment"] - v["recomputed"]["payment"]
     hidden = next(h for h in s["hidden_errors"] if h["stratum"] == "exclusion")
     return {"v": box(v), "d": box(d), "c": box(c), "s": box(s), "a": box(a), "r": box(r),
             "m": box(res.get("mutation", {})), "f": box(res["fact_check"]), "w": box(res["workbook"]),
-            "t": box(res.get("tests", {})), "eff": box(eff), "hidden": box(hidden), "T": box(tables), "P": P,
+            "t": box(res.get("tests", {})), "eff": box(eff), "hidden": box(hidden), "hiding": box(hiding),
+            "source_wrong_cost": source_wrong_cost, "tier_loss": tier_loss, "T": box(tables), "P": P,
             "bt": box(bt), "d2": box(d2), "alarm_checks": alarm_checks,
             "money": money, "mil": mil, "num": num, "pct": pct, "abs": abs, "len": len, "int": int, "min": min,
             "max": max, "sum": sum, "round": round,

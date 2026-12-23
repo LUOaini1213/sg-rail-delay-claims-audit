@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font, PatternFill
 
 from . import params as P
@@ -130,6 +130,12 @@ def build(lines: pd.DataFrame, km: pd.DataFrame, path: Path) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
     return {"incident_rows": len(lines), "km_rows": len(km), "months": len(months)}
+
+
+def formula_cells(path: Path) -> int:
+    """Number of cells that hold a formula (inputs, labels and headings are not counted)."""
+    wb = load_workbook(path)
+    return sum(c.data_type == "f" for ws in wb for row in ws.iter_rows() for c in row)
 
 
 def evaluate(path: Path) -> dict:

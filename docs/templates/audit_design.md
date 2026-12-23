@@ -81,9 +81,8 @@ audit step that would show the control failing.
 | Low | Everything else, including wrong cause codes with no payment effect | Correct; recorded so that patterns can be seen across periods |
 
 The effect used is the larger of the two measures. This matters: in the synthetic case each of the three
-discrepancies that hide a delay of more than five minutes is worth less than
-{{money(max(abs(eff.X1.effect_alone), abs(eff.D2.effect_alone), abs(eff.R1.effect_alone)))}} on its own and more
-than {{mil(min(abs(eff.X1.effect_leave_one_out), abs(eff.D2.effect_leave_one_out), abs(eff.R1.effect_leave_one_out)), 1)}}
+discrepancies that hide a delay of more than five minutes is worth at most
+{{money(hiding.alone_max)}} on its own and more than {{mil(hiding.last_min, 1)}}
 as the last error standing, because of the payment threshold. Classifying on the first measure alone would file
 all three as Low or Medium.
 
@@ -92,5 +91,5 @@ Findings in the main run: **{{v.severity_counts.High}} High, {{v.severity_counts
 `results/validation.json`).
 
 Wrong cause codes are Low for payment but not for the second purpose of the data, which is finding out why delays
-happen: {{bt.E1_cause_swapped.planted}} swapped codes among {{a.incidents}} incidents are enough to reorder a
-subsystem ranking when the subsystems are close.
+happen: swapped codes move incidents between subsystems. In this run the {{bt.E1_cause_swapped.planted}} swaps among
+{{a.incidents}} incidents change the counts but not the order of the five equipment subsystems.

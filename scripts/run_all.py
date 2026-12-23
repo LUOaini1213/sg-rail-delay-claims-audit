@@ -1,12 +1,14 @@
 """Run everything offline and write data/synthetic, results/ and figures/.
 
 Usage: python scripts/run_all.py [--check]
---check regenerates into memory and fails if the committed results differ (used by CI).
+--check rebuilds everything in memory, the 20 other seeds included, and fails if a committed JSON or CSV result
+differs (used by CI). A test compares the committed workbook with a fresh one; figures are not compared.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import math
 import sys
@@ -91,6 +93,7 @@ def calibration(run: dict) -> dict:
             "true_mkbf": truth["mkbf"],
             "true_mkbf_vs_lowest_line_year": truth["mkbf"] / int(lines["mkbf_train_km"].min()),
             "true_mkbf_inside_line_year_range": bool(lines["mkbf_train_km"].min() <= truth["mkbf"] <= lines["mkbf_train_km"].max()),
+            "delays_over_5min_counted_per_million_km": truth["delays_over_5min"] / (syn_km / 1e6),
             "delays_over_5min_per_million_km": over5_all / (syn_km / 1e6),
             "delays_over_30min": over30, "delays_over_30min_per_million_km": over30 / (syn_km / 1e6),
             "train_service_delivery": ind["train_service_delivery"], "train_punctuality": ind["train_punctuality"],
@@ -229,28 +232,47 @@ def build(with_robustness: bool = True) -> dict:
     return out
 
 
+def tables(fr: dict) -> dict:
+    """Every committed CSV result, by path."""
+    world, case = fr["run"]["world"], fr["run"]["case"]
+    return {
+        SYN / "movement_log_sample_day.csv": synth.log_frame(world, fr["sample_day"]),
+        SYN / "fault_log.csv": world.fault_log,
+        SYN / "planned_works.csv": world.planned_works,
+        SYN / "line_geometry.csv": synth.geometry(),
+        SYN / "submission" / "incident_register.csv": case.register,
+        SYN / "submission" / "daily_train_km.csv": case.daily,
+        SYN / "submission" / "monthly_summary.csv": case.monthly.round(4),
+        SYN / "answer_key" / "planted_errors.csv": case.planted.round(4),
+        SYN / "answer_key" / "ground_truth_incidents.csv": case.truth.drop(columns=["day_idx"]),
+        RES / "reconciliation_lines.csv": fr["lines"].round(4),
+        RES / "reconciliation_km.csv": fr["km"].round(4),
+        RES / "findings.csv": fr["findings"].round(2),
+    }
+
+
+def differing_tables(fr: dict) -> list[str]:
+    bad = []
+    for path, df in tables(fr).items():
+        want = pd.read_csv(path, keep_default_na=False)
+        got = pd.read_csv(io.StringIO(df.to_csv(index=False)), keep_default_na=False)
+        if not same(got.to_dict("list"), want.to_dict("list")):
+            bad.append(path.relative_to(ROOT).as_posix())
+    return bad
+
+
 def write(out: dict) -> None:
     fr = out.pop("_frames")
     run, lines, km = fr["run"], fr["lines"], fr["km"]
-    world, case = run["world"], run["case"]
     for d in (SYN / "submission", SYN / "answer_key", RES, FIG):
         d.mkdir(parents=True, exist_ok=True)
     kw = {"index": False, "lineterminator": "\n"}
-    synth.log_frame(world, fr["sample_day"]).to_csv(SYN / "movement_log_sample_day.csv", **kw)
-    world.fault_log.to_csv(SYN / "fault_log.csv", **kw)
-    world.planned_works.to_csv(SYN / "planned_works.csv", **kw)
-    synth.geometry().to_csv(SYN / "line_geometry.csv", **kw)
-    case.register.to_csv(SYN / "submission" / "incident_register.csv", **kw)
-    case.daily.to_csv(SYN / "submission" / "daily_train_km.csv", **kw)
-    case.monthly.round(4).to_csv(SYN / "submission" / "monthly_summary.csv", **kw)
-    case.planted.round(4).to_csv(SYN / "answer_key" / "planted_errors.csv", **kw)
-    case.truth.drop(columns=["day_idx"]).to_csv(SYN / "answer_key" / "ground_truth_incidents.csv", **kw)
-    lines.round(4).to_csv(RES / "reconciliation_lines.csv", **kw)
-    km.round(4).to_csv(RES / "reconciliation_km.csv", **kw)
-    fr["findings"].round(2).to_csv(RES / "findings.csv", **kw)
+    for path, df in tables(fr).items():
+        df.to_csv(path, **kw)
     for name in ("validation", "detection", "calibration", "sampling", "analysis", "robustness"):
         if name in out:
-            (RES / f"{name}.json").write_text(json.dumps(clean(out[name]), indent=2) + "\n", encoding="utf-8")
+            (RES / f"{name}.json").write_text(json.dumps(clean(out[name]), indent=2) + "\n", encoding="utf-8",
+                                         newline="\n")
     wb_path = RES / "rail_claim_reconciliation.xlsx"
     info = workbook.build(lines, km, wb_path)
     ev = workbook.evaluate(wb_path)
@@ -261,8 +283,9 @@ def write(out: dict) -> None:
              "B10": tot["submitted"]["payment"], "C10": tot["recomputed"]["payment"]}
     worst = max(abs(float(ev[("PAYMENT", c)]) - v) for c, v in cells.items())
     info.update({"file": "results/rail_claim_reconciliation.xlsx", "payment_cells_compared": len(cells),
-                 "largest_difference": worst, "formula_cells_evaluated": sum(1 for k in ev if k[0] != "PARAMETERS")})
-    (RES / "workbook.json").write_text(json.dumps(clean(info), indent=2) + "\n", encoding="utf-8")
+                 "largest_difference": worst, "formula_cells": workbook.formula_cells(wb_path)})
+    (RES / "workbook.json").write_text(json.dumps(clean(info), indent=2) + "\n", encoding="utf-8",
+                                         newline="\n")
     figures.real_trend(pd.read_csv(ROOT / "data" / "real" / "mkbf_annual.csv"),
                        pd.read_csv(ROOT / "data" / "real" / "network_monthly.csv"), FIG / "real_mkbf_trend.png")
     an = analyse(run)
@@ -277,9 +300,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     if args.check:
-        out = build(with_robustness=False)
-        out.pop("_frames")
-        bad = []
+        out = build()
+        bad = differing_tables(out.pop("_frames"))
         for name, value in out.items():
             want = json.loads((RES / f"{name}.json").read_text(encoding="utf-8"))
             got = json.loads(json.dumps(clean(value)))

@@ -63,7 +63,7 @@ def main() -> int:
         "rows": rows,
     }
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "fact_check.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "results" / "fact_check.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{out['verified']} VERIFIED, {out['unverified']} UNVERIFIED, {len(bad)} problems")
     for b in bad:
         print("  ", b)

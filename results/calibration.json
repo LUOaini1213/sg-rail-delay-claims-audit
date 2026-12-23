@@ -45,6 +45,7 @@
     "true_mkbf": 941690.0,
     "true_mkbf_vs_lowest_line_year": 1.02469,
     "true_mkbf_inside_line_year_range": true,
+    "delays_over_5min_counted_per_million_km": 1.061921,
     "delays_over_5min_per_million_km": 1.327401,
     "delays_over_30min": 1,
     "delays_over_30min_per_million_km": 0.26548,

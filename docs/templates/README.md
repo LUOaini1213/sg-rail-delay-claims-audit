@@ -35,9 +35,9 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   found (sources accessed {{accessed}}) is a mean kilometres between failure (MKBF) of
   {{num(c.real.network_mkbf_12m_to_oct_2026)}} train-km for the Mass Rapid Transit (MRT) network over the 12 months
   to October 2026, provisional (F10).
-- **No current rail grant has published claim rules.** Public sources describe a Rail Reliability Incentive for
-  2020 to 2023, unnamed "relevant incentive schemes" in 2025 and a proposed fund for targeted grants, but no
-  eligibility rules, claim forms or verification steps for any of them (F46 to F48). Nothing here is the rule of
+- **No claim rules were found for any current rail grant.** Public sources describe a Rail Reliability Incentive for
+  2020 to 2023, unnamed "relevant incentive schemes" in 2025 and a proposed fund for targeted grants; the
+  sources opened give no claim forms or verification steps for any of them (F46 to F48). Nothing here is the rule of
   a real scheme.
 - **Recomputing from the log changes the answer.** The synthetic submission claims an MKBF of
   {{num(v.submitted.mkbf)}} train-km ({{v.submitted.delays_over_5min}} counted delay of more than five minutes)
@@ -46,19 +46,22 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   {{mil(abs(v.payment_difference))}} less ({{pct(abs(v.payment_difference_share), 1)}}).
 - **No single error explains the gap.** Three discrepancies each hide one delay of more than five minutes.
   Correcting any one of them alone moves the payment by at most
-  {{money(max(abs(eff.X1.effect_alone), abs(eff.D2.effect_alone), abs(eff.R1.effect_alone)))}}, because the
+  {{money(hiding.alone_max)}}, because the
   measure stays above the 1,000,000 train-km threshold. Leaving any one of them uncorrected costs about
-  {{mil(min(abs(eff.X1.effect_leave_one_out), abs(eff.D2.effect_leave_one_out), abs(eff.R1.effect_leave_one_out)), 1)}}.
-  The smallest is a delay the log times at {{d2.rec_duration_s}} seconds, entered as {{d2.sub_duration_s}}.
+  {{mil(hiding.last_min, 1)}}.
+  The three were placed by hand, and the line was sized so that they cross the threshold together; the gap shows
+  how the rule behaves, not how often this happens. The smallest is a delay the log times at {{d2.rec_duration_s}} seconds, entered as {{d2.sub_duration_s}}.
 - **Detection: {{d.summary.detected}} of {{d.summary.planted}} planted errors
   ({{pct(d.summary.detection_rate)}}), {{d.summary.false_alarms}} false alarms in the main run.** The
   {{d.summary.missed}} misses are {{bt.E2d_excl_source_wrong.missed}} exclusions backed by a source record that is
-  itself wrong, which no reading of the data can reveal, and {{bt.E3_rounded_down.missed}} roundings smaller than
+  itself wrong, which no reading of the data can reveal, and {{bt.E3_rounded_down.missed}} roundings within
   the {{P.DURATION_TOL_S}}-second tolerance. Across {{r.runs}} other seeds detection ranged from
   {{pct(r.detection_rate_min)}} to {{pct(r.detection_rate_max)}} and {{r.false_alarms_total}} false alarms arose in
-  {{r.runs_with_a_false_alarm}} of the runs.
+  {{r.runs_with_a_false_alarm}} of the runs. One author wrote both the errors and the checks, so these rates are an upper bound.
 - **What the misses cost.** The recomputed payment is still {{money(v.residual_vs_ground_truth)}} above the
-  ground truth. The audit sample is designed for exactly these cases: examining {{s.sampled_total}} of
+  ground truth, {{money(source_wrong_cost)}} of it from the {{s.hidden_total}} hidden exclusions. That is small only because the
+  generator never puts a wrong source record on a delay of more than five minutes: one such record would cost about
+  {{mil(tier_loss)}} here. The audit sample is designed for exactly these cases: examining {{s.sampled_total}} of
   {{s.register_rows}} register rows gives a {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one
   of the {{s.hidden_total}} hidden errors; the seeded sample met {{s.hidden_found_in_seeded_sample}}.
 - **Checks.** {{t.collected}} tests; mutation testing killed {{m.first.killed}} of {{m.first.total}} hand-written
@@ -148,15 +151,16 @@ counted. A reviewer who priced findings one at a time would call each of them sm
 {{T.detection}}
 
 - **Missed, and why.** The source-record errors agree with every log the validator can see; only evidence from
-  outside the data (work orders, video, radio logs) can contradict them. The missed roundings are each under
-  {{P.DURATION_TOL_S}} seconds and change no band.
+  outside the data (work orders, video, radio logs) can contradict them. The missed roundings are each
+  {{P.DURATION_TOL_S}} seconds or less and change no band.
 - **False alarms.** None in the main run. That is a best case: the synthetic log has no clock drift and few
   overlapping incidents. In the {{r.runs}}-seed check, {{r.false_alarms_total}} flags fell on lines with no planted
   error (by check: {{alarm_checks}}). {{r.false_alarms_agreeing_with_truth_total}} of them made an adjustment that
   agrees with the ground truth, that is, a real difference left by honest recording noise. The rest came from the
   validator's own limits: an unrelated equipment alarm inside the evidence window of a genuine external incident
   (the X1 flags), or rows it could not pair. The count of delays over five minutes was wrong in
-  {{r.runs_with_wrong_over_5min_count}} of the {{r.runs}} runs.
+  {{r.runs_with_wrong_over_5min_count}} of the {{r.runs}} runs, but that is one case repeated: the five delays over five minutes and the
+  errors on them are the same in every run.
 - **Residual.** The uncorrected remainder against the ground truth ranged from
   {{money(r.residual_payment_error_min)}} to {{money(r.residual_payment_error_max)}} across the seeds.
 
@@ -194,8 +198,9 @@ incidents whose source record is wrong are still counted as external.
 
 - [docs/management_update.md](docs/management_update.md): one page for senior readers.
 - `results/rail_claim_reconciliation.xlsx`: the reconciliation as a workbook with live formulas
-  ({{num(w.formula_cells_evaluated)}} cells evaluated with the `formulas` package; largest difference from the Python result
-  {{num(w.largest_difference, 6)}}). Inputs are yellow; change one and the payment sheet follows.
+  ({{num(w.formula_cells)}} formula cells, evaluated with the `formulas` package; the {{w.payment_cells_compared}} payment-sheet cells
+  compared here differ from the Python result by at most {{num(w.largest_difference, 6)}}, and the tests compare every
+  incident and day row). Inputs are yellow; change one and the payment sheet follows.
 - `results/reconciliation_lines.csv`, `results/reconciliation_km.csv`, `results/findings.csv`: the line-by-line
   tables.
 
@@ -207,7 +212,9 @@ incidents whose source record is wrong are still counted as external.
   delays per train-km (see the calibration table). It was tuned to sit just under the 1,000,000 train-km threshold
   so that the tier matters.
 - The validator's delay rule is an assumption. A different rule (for example, time to resume normal headways)
-  would give different durations near the five-minute line, which is where the money is.
+  would give different durations near the five-minute line, which is where the money is. The nearest public
+  statement, that LTA tracks "the total time taken by the operator to resolve an incident" (F25), points to a
+  different measure from the largest departure lateness used here.
 - The answer key was written by the same author as the validator. The mutation tests guard the arithmetic, not the
   realism of the planted errors.
 - DERIVED figures (implied delay counts, dollars per train-km) are arithmetic on published numbers and may rest on
@@ -216,12 +223,16 @@ incidents whose source record is wrong are still counted as external.
 ## Reproduce
 
 ```
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # or bin/pip on Linux
+python -m venv .venv                 # Python 3.11, as in CI
+source .venv/Scripts/activate        # Git Bash; PowerShell: .venv\Scripts\Activate.ps1; Linux: source .venv/bin/activate
+pip install -r requirements.txt
 python scripts/run_all.py            # synthetic data, results, figures, workbook (about 90 seconds)
 python scripts/build_docs.py         # README and docs from results
 python -m pytest -q                  # tests
+python scripts/run_all.py --check    # rebuilds every result in memory and compares it with the committed one
 python scripts/mutate.py --record ci --require-all
-python scripts/fetch_sources.py && python scripts/verify_facts.py   # needs the network; re-checks every quotation
+python scripts/fetch_sources.py && python scripts/verify_facts.py   # needs the network; re-checks every
+                                     # quotation and rewrites data/sources_manifest.csv with today's date
 ```
 
 ## Provenance

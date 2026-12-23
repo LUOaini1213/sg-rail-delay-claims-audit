@@ -35,9 +35,9 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   found (sources accessed 2026-11-24) is a mean kilometres between failure (MKBF) of
   3,140,000 train-km for the Mass Rapid Transit (MRT) network over the 12 months
   to October 2026, provisional (F10).
-- **No current rail grant has published claim rules.** Public sources describe a Rail Reliability Incentive for
-  2020 to 2023, unnamed "relevant incentive schemes" in 2025 and a proposed fund for targeted grants, but no
-  eligibility rules, claim forms or verification steps for any of them (F46 to F48). Nothing here is the rule of
+- **No claim rules were found for any current rail grant.** Public sources describe a Rail Reliability Incentive for
+  2020 to 2023, unnamed "relevant incentive schemes" in 2025 and a proposed fund for targeted grants; the
+  sources opened give no claim forms or verification steps for any of them (F46 to F48). Nothing here is the rule of
   a real scheme.
 - **Recomputing from the log changes the answer.** The synthetic submission claims an MKBF of
   3,771,880 train-km (1 counted delay of more than five minutes)
@@ -46,22 +46,25 @@ Money is in Singapore dollars. All operator figures are SYNTHETIC and the paymen
   S$1.41 million less (13.2%).
 - **No single error explains the gap.** Three discrepancies each hide one delay of more than five minutes.
   Correcting any one of them alone moves the payment by at most
-  S$26,100, because the
+  S$18,700, because the
   measure stays above the 1,000,000 train-km threshold. Leaving any one of them uncorrected costs about
   S$1.3 million.
-  The smallest is a delay the log times at 306 seconds, entered as 300.
+  The three were placed by hand, and the line was sized so that they cross the threshold together; the gap shows
+  how the rule behaves, not how often this happens. The smallest is a delay the log times at 306 seconds, entered as 300.
 - **Detection: 27 of 33 planted errors
   (82%), 0 false alarms in the main run.** The
   6 misses are 3 exclusions backed by a source record that is
-  itself wrong, which no reading of the data can reveal, and 3 roundings smaller than
+  itself wrong, which no reading of the data can reveal, and 3 roundings within
   the 15-second tolerance. Across 20 other seeds detection ranged from
   79% to 89% and 15 false alarms arose in
-  9 of the runs.
+  9 of the runs. One author wrote both the errors and the checks, so these rates are an upper bound.
 - **What the misses cost.** The recomputed payment is still S$17,267 above the
-  ground truth. The audit sample is designed for exactly these cases: examining 81 of
+  ground truth, S$15,500 of it from the 3 hidden exclusions. That is small only because the
+  generator never puts a wrong source record on a delay of more than five minutes: one such record would cost about
+  S$1.32 million here. The audit sample is designed for exactly these cases: examining 81 of
   156 register rows gives a 95% chance of meeting at least one
   of the 3 hidden errors; the seeded sample met 2.
-- **Checks.** 70 tests; mutation testing killed 61 of 68 hand-written
+- **Checks.** 73 tests; mutation testing killed 61 of 68 hand-written
   mutants on the first run and 67 of 67 after tests were added for
   6 of the 7 survivors; the other survivor and one more
   mutant are documented as equivalent (2 in all, see `results/mutation.json`).
@@ -103,7 +106,7 @@ How the synthetic magnitudes compare with the real published ones:
 |---|---|---|---|
 | Train-km in 12 months | 3,766,760 | 40,791,000 for the whole MRT network (F13) | 9.2% of the network; 46% of the roughly 8.1 million implied for the Downtown Line (F21) |
 | MKBF, train-km (true value) | 941,690 | 919,000 to 8,130,000 across lines and years 2020 to 2025 (F17); network 3,140,000 (F10) | Inside the range, 2.5% above the lowest published line-year; 30% of the latest network figure |
-| Delays over 5 minutes per million train-km | 1.33 | 0.32 (network, 12 months to October 2026) and 0.62 (2025), both DERIVED (F22) | Two to four times the network rate: deliberately a weak line, so that the tier matters |
+| Delays over 5 minutes per million train-km | 1.06 counted; 1.33 with the excluded one | 0.32 (network, 12 months to October 2026) and 0.62 (2025), both DERIVED (F22) | Counted delays run at 1.7 to 3.3 times the network rate: deliberately a weak line, so that the tier matters |
 | Delays over 30 minutes per million train-km | 0.27 | 0.05 (12 months to October 2026); 0.08 to 0.18 by year 2020 to 2025 (F18) | Higher than every published network-year: one such delay on a small line |
 | Train Service Delivery | 99.994% | 99.78% to 99.95% by year, network (F19) | Too high: the synthetic line has one long disruption and no part-line closures |
 | Train Punctuality | 99.93% | 99.35% to 99.65% by year, network (F19) | Too high: everyday lateness in the synthetic log is capped at 30 seconds |
@@ -186,15 +189,16 @@ counted. A reviewer who priced findings one at a time would call each of them sm
 | **Total** | 33 | 27 | 6 |
 
 - **Missed, and why.** The source-record errors agree with every log the validator can see; only evidence from
-  outside the data (work orders, video, radio logs) can contradict them. The missed roundings are each under
-  15 seconds and change no band.
+  outside the data (work orders, video, radio logs) can contradict them. The missed roundings are each
+  15 seconds or less and change no band.
 - **False alarms.** None in the main run. That is a best case: the synthetic log has no clock drift and few
   overlapping incidents. In the 20-seed check, 15 flags fell on lines with no planted
   error (by check: X1 8, R1 3, R2 3, D1 1). 4 of them made an adjustment that
   agrees with the ground truth, that is, a real difference left by honest recording noise. The rest came from the
   validator's own limits: an unrelated equipment alarm inside the evidence window of a genuine external incident
   (the X1 flags), or rows it could not pair. The count of delays over five minutes was wrong in
-  0 of the 20 runs.
+  0 of the 20 runs, but that is one case repeated: the five delays over five minutes and the
+  errors on them are the same in every run.
 - **Residual.** The uncorrected remainder against the ground truth ranged from
   S$9,133 to S$25,700 across the seeds.
 
@@ -252,8 +256,9 @@ incidents whose source record is wrong are still counted as external.
 
 - [docs/management_update.md](docs/management_update.md): one page for senior readers.
 - `results/rail_claim_reconciliation.xlsx`: the reconciliation as a workbook with live formulas
-  (6,774 cells evaluated with the `formulas` package; largest difference from the Python result
-  0.000000). Inputs are yellow; change one and the payment sheet follows.
+  (2,972 formula cells, evaluated with the `formulas` package; the 8 payment-sheet cells
+  compared here differ from the Python result by at most 0.000000, and the tests compare every
+  incident and day row). Inputs are yellow; change one and the payment sheet follows.
 - `results/reconciliation_lines.csv`, `results/reconciliation_km.csv`, `results/findings.csv`: the line-by-line
   tables.
 
@@ -265,7 +270,9 @@ incidents whose source record is wrong are still counted as external.
   delays per train-km (see the calibration table). It was tuned to sit just under the 1,000,000 train-km threshold
   so that the tier matters.
 - The validator's delay rule is an assumption. A different rule (for example, time to resume normal headways)
-  would give different durations near the five-minute line, which is where the money is.
+  would give different durations near the five-minute line, which is where the money is. The nearest public
+  statement, that LTA tracks "the total time taken by the operator to resolve an incident" (F25), points to a
+  different measure from the largest departure lateness used here.
 - The answer key was written by the same author as the validator. The mutation tests guard the arithmetic, not the
   realism of the planted errors.
 - DERIVED figures (implied delay counts, dollars per train-km) are arithmetic on published numbers and may rest on
@@ -274,12 +281,16 @@ incidents whose source record is wrong are still counted as external.
 ## Reproduce
 
 ```
-python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # or bin/pip on Linux
+python -m venv .venv                 # Python 3.11, as in CI
+source .venv/Scripts/activate        # Git Bash; PowerShell: .venv\Scripts\Activate.ps1; Linux: source .venv/bin/activate
+pip install -r requirements.txt
 python scripts/run_all.py            # synthetic data, results, figures, workbook (about 90 seconds)
 python scripts/build_docs.py         # README and docs from results
 python -m pytest -q                  # tests
+python scripts/run_all.py --check    # rebuilds every result in memory and compares it with the committed one
 python scripts/mutate.py --record ci --require-all
-python scripts/fetch_sources.py && python scripts/verify_facts.py   # needs the network; re-checks every quotation
+python scripts/fetch_sources.py && python scripts/verify_facts.py   # needs the network; re-checks every
+                                     # quotation and rewrites data/sources_manifest.csv with today's date
 ```
 
 ## Provenance

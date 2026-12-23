@@ -68,6 +68,17 @@ def test_submission_adds_up_from_its_own_tables(full):
     assert case.daily["service_date"].nunique() == 364 and len(case.daily) == 365      # one missing, one doubled
 
 
+def test_swapped_causes_do_not_change_the_subsystem_order(full):
+    """docs/audit_design.md says so for this run."""
+    lines = full["lines"]
+    reg = lines[(lines["op_ref"] != "") & (lines["exclusion_ground"] == "")]
+    assert (reg["primary_flag"] == "C1").sum() == 6
+    fixed = reg["sub_cause"].where(reg["primary_flag"] != "C1", reg["linked_sub"])
+    before, after = reg["sub_cause"].value_counts(), fixed.value_counts()
+    assert set(before.index) == set(submission.EQUIPMENT) and list(before.index) == list(after.index)
+    assert before.is_unique and after.is_unique and before.to_dict() != after.to_dict()
+
+
 def test_planted_errors_are_all_present_and_disjoint(full):
     planted = full["case"].planted
     counts = planted["error_type"].value_counts().to_dict()

@@ -2,6 +2,7 @@
 
 The README states this count, and one test checks that the README is current, so the count is taken from
 collection rather than from a finished run. Run the suite itself afterwards: python -m pytest -q
+--check compares the recorded number with the collection and writes nothing (used by CI).
 """
 from __future__ import annotations
 
@@ -22,7 +23,11 @@ def main() -> int:
         print(proc.stdout[-1500:])
         return 1
     out = {"collected": int(match.group(1))}
-    (ROOT / "results" / "tests.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    if "--check" in sys.argv[1:]:
+        recorded = json.loads((ROOT / "results" / "tests.json").read_text(encoding="utf-8"))
+        print(f"recorded {recorded['collected']}, collected {out['collected']}")
+        return 0 if recorded == out else 1
+    (ROOT / "results" / "tests.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(out)
     return 0
 

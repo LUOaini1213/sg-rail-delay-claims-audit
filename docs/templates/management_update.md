@@ -40,14 +40,16 @@ and the amount payable is {{mil(v.recomputed.payment)}}, which is {{mil(abs(v.pa
 
 - Total correction: **{{mil(abs(v.payment_difference))}}**.
 - The three uncounted delays carry almost all of it, and only together: correcting any one alone changes the
-  payment by at most {{money(max(abs(eff.X1.effect_alone), abs(eff.D2.effect_alone), abs(eff.R1.effect_alone)))}}, because MKBF stays above the 1,000,000 train-km threshold until all are
+  payment by at most {{money(hiding.alone_max)}}, because MKBF stays above the 1,000,000 train-km threshold until all are
   counted. **Findings must be priced together, not one at a time.**
-- Other findings: {{money(abs(eff.X2.effect_alone + eff.X3.effect_alone + eff.D1.effect_alone))}} of delay-minute
+- Other findings: {{money(hiding.other_minutes)}} of delay-minute
   deductions, and {{money(abs(eff.K1.effect_alone + eff.K2.effect_alone + eff.K3.effect_alone))}} from train-km
   at the full tier.
-- Not visible in the data: errors in the source records themselves. In this exercise they are worth
-  {{money(v.residual_vs_ground_truth)}}; the audit sample of {{s.sampled_total}} register rows has a
-  {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one.
+- Not visible in the data: errors in the source records themselves. In this exercise the {{s.hidden_total}} of them are
+  worth {{money(source_wrong_cost)}}, because none was placed on a delay of more than five minutes; one that was would be worth
+  about {{mil(tier_loss)}}. The audit sample of {{s.sampled_total}} register rows has a
+  {{pct(hidden.prob_at_least_one_found)}} chance of meeting at least one of these {{s.hidden_total}}, and it takes in every row of
+  {{P.KEY_ITEM_S // 60}} minutes or more, so a wrong record on a longer delay would always be examined.
 
 ## Recommended control changes
 

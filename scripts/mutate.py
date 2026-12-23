@@ -167,7 +167,7 @@ def main() -> int:
     if args.record != "ci":
         data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
         data[args.record] = record
-        OUT.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        OUT.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"{record['killed']} of {total} killed; {len(EQUIVALENT)} equivalent")
     return 1 if (args.require_all and survivors) else 0
 

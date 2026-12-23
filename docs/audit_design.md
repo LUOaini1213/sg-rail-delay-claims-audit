@@ -112,9 +112,8 @@ audit step that would show the control failing.
 | Low | Everything else, including wrong cause codes with no payment effect | Correct; recorded so that patterns can be seen across periods |
 
 The effect used is the larger of the two measures. This matters: in the synthetic case each of the three
-discrepancies that hide a delay of more than five minutes is worth less than
-S$26,100 on its own and more
-than S$1.3 million
+discrepancies that hide a delay of more than five minutes is worth at most
+S$18,700 on its own and more than S$1.3 million
 as the last error standing, because of the payment threshold. Classifying on the first measure alone would file
 all three as Low or Medium.
 
@@ -123,5 +122,5 @@ Findings in the main run: **4 High, 10 Medium,
 `results/validation.json`).
 
 Wrong cause codes are Low for payment but not for the second purpose of the data, which is finding out why delays
-happen: 6 swapped codes among 157 incidents are enough to reorder a
-subsystem ranking when the subsystems are close.
+happen: swapped codes move incidents between subsystems. In this run the 6 swaps among
+157 incidents change the counts but not the order of the five equipment subsystems.

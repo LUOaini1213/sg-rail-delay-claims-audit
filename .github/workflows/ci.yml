@@ -20,6 +20,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Generated documents match the committed results (offline)
         run: python scripts/build_docs.py --check
+      - name: Recorded test count matches the collection
+        run: python scripts/record_tests.py --check
+      - name: Committed results reproduce, including the 20 other seeds
+        run: python scripts/run_all.py --check
       - name: Tests, including a fresh offline run compared with the committed results
         run: python -m pytest -q
 

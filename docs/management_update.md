@@ -40,14 +40,16 @@ and the amount payable is S$9.33 million, which is S$1.41 million
 
 - Total correction: **S$1.41 million**.
 - The three uncounted delays carry almost all of it, and only together: correcting any one alone changes the
-  payment by at most S$26,100, because MKBF stays above the 1,000,000 train-km threshold until all are
+  payment by at most S$18,700, because MKBF stays above the 1,000,000 train-km threshold until all are
   counted. **Findings must be priced together, not one at a time.**
-- Other findings: S$34,500 of delay-minute
+- Other findings: S$48,667 of delay-minute
   deductions, and S$15,360 from train-km
   at the full tier.
-- Not visible in the data: errors in the source records themselves. In this exercise they are worth
-  S$17,267; the audit sample of 81 register rows has a
-  95% chance of meeting at least one.
+- Not visible in the data: errors in the source records themselves. In this exercise the 3 of them are
+  worth S$15,500, because none was placed on a delay of more than five minutes; one that was would be worth
+  about S$1.32 million. The audit sample of 81 register rows has a
+  95% chance of meeting at least one of these 3, and it takes in every row of
+  4 minutes or more, so a wrong record on a longer delay would always be examined.
 
 ## Recommended control changes
 

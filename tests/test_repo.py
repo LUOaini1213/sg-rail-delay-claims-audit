@@ -10,7 +10,10 @@ from pathlib import Path
 
 import pytest
 
+from openpyxl import load_workbook
+
 from raildelay import params as P
+from raildelay import payment, reconcile, workbook
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -91,7 +94,7 @@ def test_provenance_labels_and_illustrative_wording():
 
 def test_no_personal_details_paths_or_secrets_in_tracked_files():
     patterns = {"email": re.compile(r"[A-Za-z0-9._%+-]+@(?!v\d)[A-Za-z0-9.-]+\.[a-z]{2,}"),
-                "windows path": re.compile(r"[A-Za-z]:[\\/](?:Users|ProgramData)"),
+                "windows path": re.compile(r"[A-Za-z]:[\\/]+(?:Users|ProgramData)"),
                 "home path": re.compile(r"/(?:home|Users)/[A-Za-z]"),
                 "token": re.compile("(?:gh" "p_|github" "_pat_|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16})")}
     for path in tracked():
@@ -161,3 +164,44 @@ def test_readme_numbers_come_from_results():
     assert f"{d['summary']['detected']} of {d['summary']['planted']} planted errors" in readme
     assert "{{" not in readme and "}}" not in readme
     assert P.PERIOD_START.isoformat() in readme
+
+
+@pytest.mark.golden
+def test_amounts_quoted_in_the_documents_come_from_a_fresh_run(full):
+    """The payment gap splits exactly into four parts, and the documents quote those parts."""
+    eff = reconcile.effects(full["totals"]["submitted"], full["adjustments"], by="ref").merge(
+        full["adjustments"][["ref", "check"]], on="ref")
+    rows_, km_ = eff[~eff["check"].str.startswith("K")], eff[eff["check"].str.startswith("K")]
+    hiding, other = rows_[rows_["d_count"] != 0], rows_[rows_["d_count"] == 0]
+    assert len(hiding) == 3
+    rec = full["totals"]["recomputed"]
+    tier_loss = payment.payment(rec["train_km"], 3, rec["delay_minutes"])["payment"] - rec["payment"]
+    parts = (hiding["effect_alone"].sum(), other["effect_alone"].sum(), km_["effect_alone"].sum(), -tier_loss)
+    assert sum(parts) == pytest.approx(eff.attrs.get("total_effect", rec["payment"] - full["totals"]["submitted"]["payment"]))
+    wrong = full["case"].planted.query("error_type == 'E2d_excl_source_wrong'")
+    assert (wrong["true_duration_s"] <= P.COUNT_OVER_S).all()        # the documents say none is on a counted delay
+    cost = P.PAY["deduction_per_delay_min"] * wrong["d_minutes"].sum()
+    readme, update, audit = (re.sub(r"\s+", " ", (ROOT / f).read_text(encoding="utf-8")) for f in
+                             ("README.md", "docs/management_update.md", "docs/audit_design.md"))
+    largest = f"S${hiding['effect_alone'].abs().max():,.0f}"
+    assert f"moves the payment by at most {largest}, because" in readme
+    assert f"changes the payment by at most {largest}, because" in update
+    assert f"is worth at most {largest} on its own" in audit
+    assert f"Other findings: S${-other['effect_alone'].sum():,.0f} of delay-minute" in update
+    assert f"S${-km_['effect_alone'].sum():,.0f} from train-km" in update
+    assert f"S${cost:,.0f} of it from the 3 hidden exclusions" in readme and f"worth S${cost:,.0f}, because none" in update
+    for text in (readme, update):
+        assert f"would cost about S${tier_loss / 1e6:,.2f} million" in text or f"about S${tier_loss / 1e6:,.2f} million. The" in text
+
+
+@pytest.mark.golden
+def test_committed_workbook_matches_a_fresh_build(full, tmp_path):
+    workbook.build(full["lines"], full["km"], tmp_path / "fresh.xlsx")
+    committed = ROOT / "results" / "rail_claim_reconciliation.xlsx"
+    old, new = load_workbook(committed), load_workbook(tmp_path / "fresh.xlsx")
+    assert old.sheetnames == new.sheetnames
+    for ws in new:
+        assert list(old[ws.title].iter_rows(values_only=True)) == list(ws.iter_rows(values_only=True)), ws.title
+    info = json.loads((ROOT / "results" / "workbook.json").read_text(encoding="utf-8"))
+    # nine formulas per incident row, four per day, six per month, three per payment row
+    assert info["formula_cells"] == workbook.formula_cells(committed) == 9 * len(full["lines"]) + 4 * 365 + 6 * 12 + 27
